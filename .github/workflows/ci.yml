@@ -8,6 +8,7 @@ env:
   COMPOSE_FILE: docker-compose.yml
   IMAGE: appwrite-dev
   CACHE_KEY: appwrite-dev-${{ github.event.pull_request.head.sha }}
+  _APP_E2E_RESPONSE_FORMAT: ${{ github.event.inputs.response_format }}
 
 on:
   pull_request:
@@ -292,7 +293,7 @@ jobs:
         timeout-minutes: 15
         run: >-
           docker compose exec
-          -e _APP_E2E_RESPONSE_FORMAT="${{ github.event.inputs.response_format }}"
+          -e _APP_E2E_RESPONSE_FORMAT
           appwrite test /usr/src/code/tests/unit --stop-on-failure
 
   e2e_general:
@@ -338,7 +339,7 @@ jobs:
         timeout-minutes: 15
         run: >-
           docker compose exec -T
-          -e _APP_E2E_RESPONSE_FORMAT="${{ github.event.inputs.response_format }}"
+          -e _APP_E2E_RESPONSE_FORMAT
           appwrite test /usr/src/code/tests/e2e/General --stop-on-failure
 
       - name: Failure Logs
@@ -450,7 +451,7 @@ jobs:
           esac
 
           docker compose exec -T \
-            -e _APP_E2E_RESPONSE_FORMAT="${{ github.event.inputs.response_format }}" \
+            -e _APP_E2E_RESPONSE_FORMAT \
             appwrite vendor/bin/paratest --processes $(nproc) $FUNCTIONAL_FLAG "$SERVICE_PATH" --exclude-group abuseEnabled --exclude-group screenshots --stop-on-failure --log-junit tests/e2e/Services/${{ matrix.service }}/junit.xml
 
       - name: Failure Logs
@@ -502,7 +503,7 @@ jobs:
         timeout-minutes: 15
         run: >-
           docker compose exec -T
-          -e _APP_E2E_RESPONSE_FORMAT="${{ github.event.inputs.response_format }}"
+          -e _APP_E2E_RESPONSE_FORMAT
           appwrite test /usr/src/code/tests/e2e --group=abuseEnabled --stop-on-failure
 
       - name: Failure Logs
@@ -561,7 +562,7 @@ jobs:
         timeout-minutes: 15
         run: >-
           docker compose exec -T
-          -e _APP_E2E_RESPONSE_FORMAT="${{ github.event.inputs.response_format }}"
+          -e _APP_E2E_RESPONSE_FORMAT
           appwrite test /usr/src/code/tests/e2e/Services/Sites --group=screenshots --stop-on-failure
 
       - name: Failure Logs

@@ -936,6 +936,7 @@ class Builds extends Action
 
             /** Set auto deploy */
             $activateBuild = false;
+            Console::log('Activate check - value: ' . var_export($deployment->getAttribute('activate'), true) . ', type: ' . gettype($deployment->getAttribute('activate')));
             if ($deployment->getAttribute('activate') === true) {
                 // Check if current active deployment started later than this deployment
                 $resource = $dbForProject->getDocument($resource->getCollection(), $resource->getId());
